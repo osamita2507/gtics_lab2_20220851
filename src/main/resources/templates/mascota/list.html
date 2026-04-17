@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Mascotas</title>
+  <style>
+    body { font-family: Verdana, sans-serif; margin: 20px; }
+    h2 { margin-bottom: 10px; }
+    form { margin: 15px 0; }
+    table { border: 1px solid #333; border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #333; padding: 6px; }
+    th { background-color: #efefef; }
+  </style>
+</head>
+<body>
+
+<h2>Lista de Mascotas</h2>
+
+<form th:action="@{/mascota/list}" method="get">
+  <label for="texto">Texto a buscar:</label>
+  <input type="text" id="texto" name="texto" th:value="${texto}">
+  <button type="submit">Buscar</button>
+  <a th:href="@{/mascota/lista}">Limpiar</a>
+</form>
+
+<p th:if="${msg != null}" th:text="${msg}" style="color:green;"></p>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Apellido</th>
+    <th>Puesto</th>
+    <th>Departamento</th>
+    <th>Ciudad</th>
+    <th>Acciones</th>
+    <th>Estado</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="mas, st : ${mascota}">
+    <td th:text="${st.count}"></td>
+    <td th:text="${mas.nombre}"></td>
+    <td th:text="${mas.especie}"></td>
+    <td th:text="${mas.raza}"></td>
+    <td th:text="${mas.edad}"></td>
+    <td th:text="${mas.nombre_dueno}"></td>
+    <td th:text="${mas.telefono}"></td>
+    <td th:text="${mas.estado}"></td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

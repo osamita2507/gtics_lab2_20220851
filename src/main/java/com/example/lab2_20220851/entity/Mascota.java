@@ -26,7 +26,7 @@ public class Mascota {
     private int edad;
 
     @Column(name = "nombre_dueno")
-    private String duenho;
+    private String nombre_dueno;
 
     @Column(name = "telefono")
     private String telefono;
